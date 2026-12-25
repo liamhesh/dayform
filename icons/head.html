@@ -1,0 +1,15 @@
+<meta name="apple-mobile-web-app-title" content="Dayform">
+<link rel="apple-touch-icon" id="app-icon" href="icons/classic.png">
+<link rel="icon" id="tab-icon" href="icons/classic.png">
+<script>
+// The Home Screen icon follows the app's theme: Arcade, Gilt (gold), or Classic for everything else.
+(function(){
+  var root=document.documentElement;
+  function setIcon(){
+    var name={arcade:'arcade',gilt:'gold'}[root.dataset.theme]||'classic';
+    ['app-icon','tab-icon'].forEach(function(id){document.getElementById(id).setAttribute('href','icons/'+name+'.png')});
+  }
+  setIcon();
+  new MutationObserver(setIcon).observe(root,{attributes:true,attributeFilter:['data-theme']});
+})();
+</script>
