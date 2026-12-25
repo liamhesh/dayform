@@ -3,6 +3,21 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <title>Dayform</title>
+<meta name="apple-mobile-web-app-title" content="Dayform">
+<link rel="apple-touch-icon" id="app-icon" href="icons/classic.png">
+<link rel="icon" id="tab-icon" href="icons/classic.png">
+<script>
+// The Home Screen icon follows the app's theme: Arcade, Gilt (gold), or Classic for everything else.
+(function(){
+  var root=document.documentElement;
+  function setIcon(){
+    var name={arcade:'arcade',gilt:'gold'}[root.dataset.theme]||'classic';
+    ['app-icon','tab-icon'].forEach(function(id){document.getElementById(id).setAttribute('href','icons/'+name+'.png')});
+  }
+  setIcon();
+  new MutationObserver(setIcon).observe(root,{attributes:true,attributeFilter:['data-theme']});
+})();
+</script>
 <script>try{var v=(localStorage.getItem('dayform-theme')||'').split(' '),r=document.documentElement;if(v[0]){r.dataset.theme=v[0];r.dataset.tone=v[1]||'dark';r.dataset.arcade=v[0]=='arcade'?'on':'off';if(v[1]=='light')r.classList.remove('dark')}}catch(e){}</script>
 <style>html,body{margin:0;background:#101922}html[data-theme=gilt],html[data-theme=gilt] body{background:#000}</style>
 <style>
